@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizeHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>QuizeHub</h1>
+            <p>Test your knowledge in Physics!</p>
+            <div class="user-info" id="userInfo" style="display:none;">
+                <span id="usernameDisplay"></span>
+                <button class="btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Auth Screen -->
+        <div class="auth-screen active" id="authScreen">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <div class="input-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+                <div class="auth-error" id="loginError"></div>
+                <button class="btn" onclick="loginUser()">Login</button>
+                <button class="btn btn-secondary" onclick="playAsGuest()">Play as Guest</button>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="registerForm" style="display:none;">
+                <div class="input-group">
+                    <label for="regUsername">Username:</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username">
+                </div>
+                <div class="input-group">
+                    <label for="regEmail">Email:</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email">
+                </div>
+                <div class="input-group">
+                    <label for="regPassword">Password:</label>
+                    <input type="password" id="regPassword" placeholder="Create a password (min 6 chars)">
+                </div>
+                <div class="auth-error" id="registerError"></div>
+                <button class="btn" onclick="registerUser()">Register</button>
+                <button class="btn btn-secondary" onclick="playAsGuest()">Play as Guest</button>
+            </div>
+        </div>
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="rules">
+                <h3>Quiz Rules</h3>
+                <ul>
+                    <li>Select the correct answer for each question.</li>
+                    <li>You can skip questions and come back later.</li>
+                    <li>Each quiz has a timer, so stay focused!</li>
+                </ul>
+            </div>
+            <div class="input-group">
+                <label for="categorySelect">Category:</label>
+                <select id="categorySelect">
+                    <option value="Physics" selected>Physics</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="questionCount">Number of Questions:</label>
+                <select id="questionCount">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+            <button class="btn" onclick="startQuiz()">Start Quiz</button>
+            <button class="btn btn-secondary" onclick="showLeaderboard()">Leaderboard</button>
+            <button class="btn btn-secondary" id="historyBtn" onclick="showHistory()" style="display:none;">My History</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="question-info">
+                <div id="questionNumber">Question 1 of 10</div>
+                <div class="timer" id="timer">Time: 0s</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-card">
+                <div class="question-text" id="questionText">Question text here</div>
+                <div class="options" id="optionsContainer">
+                </div>
+            </div>
+            <div class="explanation" id="explanation">
+                <div class="explanation-title">Explanation:</div>
+                <div class="explanation-text" id="explanationText"></div>
+            </div>
+            <button class="btn btn-secondary" id="nextBtn" onclick="nextQuestion()" style="display:none;">Next Question</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="result-card">
+                <h2>Your Results</h2>
+                <div class="score-display" id="scoreDisplay">0/10</div>
+                <div class="grade" id="gradeDisplay">Grade</div>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="correctCount">0</div>
+                        <div class="stat-label">Correct</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="wrongCount">0</div>
+                        <div class="stat-label">Wrong</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalTime">0s</div>
+                        <div class="stat-label">Time Taken</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="percentage">0%</div>
+                        <div class="stat-label">Score %</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="toggleReview()">Toggle Review</button>
+                <button class="btn btn-secondary" onclick="restartQuiz()">Restart Quiz</button>
+                <div id="reviewSection" class="review-section"></div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div class="leaderboard-screen" id="leaderboardScreen">
+            <h2 style="text-align:center; color:#667eea; margin-bottom:20px;">Leaderboard</h2>
+            <div id="leaderboardContent"></div>
+            <button class="btn btn-secondary" onclick="backToWelcome()">Back</button>
+        </div>
+
+        <!-- History Screen -->
+        <div class="history-screen" id="historyScreen">
+            <h2 style="text-align:center; color:#667eea; margin-bottom:20px;">My Quiz History</h2>
+            <div id="historyContent"></div>
+            <button class="btn btn-secondary" onclick="backToWelcome()">Back</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
