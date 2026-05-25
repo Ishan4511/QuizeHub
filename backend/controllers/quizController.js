@@ -38,6 +38,8 @@ const startQuiz = async (req, res) => {
         _id: q._id,
         question: q.question,
         options: q.options,
+        answer: q.answer,
+        explanation: q.explanation,
         category: q.category,
         difficulty: q.difficulty
       }))
