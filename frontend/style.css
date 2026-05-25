@@ -39,12 +39,79 @@ body {
     font-size: 1.1em;
 }
 
-.welcome-screen, .quiz-screen, .result-screen {
+.user-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.btn-small {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-small:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 10px rgba(240, 147, 251, 0.4);
+}
+
+.auth-screen, .welcome-screen, .quiz-screen, .result-screen, .leaderboard-screen, .history-screen {
     display: none;
 }
 
-.welcome-screen.active, .quiz-screen.active, .result-screen.active {
+.auth-screen.active, .welcome-screen.active, .quiz-screen.active, .result-screen.active, .leaderboard-screen.active, .history-screen.active {
     display: block;
+}
+
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.auth-tab {
+    background: #f0f0f0;
+    color: #555;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.auth-tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.auth-tab:hover {
+    transform: translateY(-1px);
+}
+
+.auth-form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.auth-error {
+    color: #ff6b6b;
+    text-align: center;
+    margin: 10px 0;
+    font-size: 0.9em;
+    min-height: 20px;
 }
 
 .rules {
@@ -76,7 +143,8 @@ body {
     font-weight: 600;
 }
 
-.input-group select {
+.input-group select,
+.input-group input {
     width: 100%;
     padding: 12px;
     border: 2px solid #ddd;
@@ -85,7 +153,8 @@ body {
     transition: border-color 0.3s;
 }
 
-.input-group select:focus {
+.input-group select:focus,
+.input-group input:focus {
     outline: none;
     border-color: #667eea;
 }
@@ -332,6 +401,34 @@ body {
     color: #51cf66;
 }
 
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 12px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.leaderboard-table th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+}
+
+.leaderboard-table tr:hover {
+    background: #f8f9fa;
+}
+
+.leaderboard-table tr:first-child td {
+    font-weight: bold;
+    color: #667eea;
+}
+
 @media (max-width: 600px) {
     .container {
         padding: 20px;
@@ -347,5 +444,16 @@ body {
 
     .score-display {
         font-size: 3em;
+    }
+
+    .auth-tabs {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 8px 5px;
+        font-size: 0.85em;
     }
 }
